@@ -1,0 +1,12 @@
+body {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.17);
+    color: white;
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}

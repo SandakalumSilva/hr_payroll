@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR & Payroll Management</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2563EB",
+              sidebar: "#00008B",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+
+      .sidebar-link.active {
+        background: rgba(255, 255, 255, 0.17);
+        color: white;
+      }
+
+      .sidebar-link:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-50">
+    <div class="min-h-screen flex">
+      <!-- SIDEBAR -->
+      <aside
+        id="sidebar"
+        class="fixed inset-y-0 left-0 z-50 w-64 bg-sidebar text-white flex flex-col transform -translate-x-full transition-transform duration-300 lg:translate-x-0 lg:static"
+      >
+        <!-- Logo -->
+        <div class="h-20 flex items-center px-6 border-b border-white/10">
+          <div
+            class="w-10 h-10 bg-white rounded-xl flex items-center justify-center"
+          >
+            <i data-lucide="users" class="text-blue-900 w-6 h-6"></i>
+          </div>
+          <div class="ml-3">
+            <h1 class="text-lg font-bold">HR Manager</h1>
+            <p class="text-xs text-blue-200">HR & Payroll System</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-6 overflow-y-auto">
+          <p
+            class="text-xs font-semibold uppercase tracking-widest text-blue-300 px-3 mb-3"
+          >
+            Main Menu
+          </p>
+
+          <a
+            href="/hrm/dashboard"
+            class="sidebar-link active flex items-center gap-3 px-3 py-3 rounded-lg mb-2"
+          >
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span class="text-sm font-medium">Dashboard</span>
+          </a>
+
+          <p
+            class="text-xs font-semibold uppercase tracking-widest text-blue-300 px-3 mt-7 mb-3"
+          >
+            Human Resources
+          </p>
+
+          <a
+            href="/hrm/leave-type"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+            <span class="text-sm">Leave Type</span>
+          </a>
+
+          <a
+            href="/hrm/leave"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            <span class="text-sm">Leave</span>
+            <span class="ml-auto text-xs bg-red-500 px-2 py-0.5 rounded-full"
+              >5</span
+            >
+          </a>
+
+          <a
+            href="/hrm/attendance"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="clock" class="w-5 h-5"></i>
+            <span class="text-sm">Attendance</span>
+          </a>
+
+          <a
+            href="/hrm/payroll"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+            <span class="text-sm">Payroll</span>
+          </a>
+
+          <a
+            href="/hrm/holiday"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+            <span class="text-sm">Holiday</span>
+          </a>
+
+          <p
+            class="text-xs font-semibold uppercase tracking-widest text-blue-300 px-3 mt-7 mb-3"
+          >
+            Organization
+          </p>
+
+          <a
+            href="/taxonomies?type=hrm_department"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+            <span class="text-sm">Departments</span>
+          </a>
+
+          <a
+            href="/taxonomies?type=hrm_designation"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="briefcase-business" class="w-5 h-5"></i>
+            <span class="text-sm">Designations</span>
+          </a>
+
+          <a
+            href="/hrm/sales-target"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="target" class="w-5 h-5"></i>
+            <span class="text-sm">Sales Targets</span>
+          </a>
+
+          <p
+            class="text-xs font-semibold uppercase tracking-widest text-blue-300 px-3 mt-7 mb-3"
+          >
+            Configuration
+          </p>
+
+          <a
+            href="/hrm/settings"
+            class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg mb-1"
+          >
+            <i data-lucide="settings" class="w-5 h-5"></i>
+            <span class="text-sm">Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-white/10">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center"
+            >
+              <i data-lucide="user" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">HR Administrator</p>
+              <p class="text-xs text-blue-200">System Admin</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MOBILE OVERLAY -->
+      <div
+        id="overlay"
+        class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"
+      ></div>
+
+      <!-- MAIN CONTENT -->
+      <div class="flex-1 min-w-0 flex flex-col min-h-screen">
+        <!-- TOP HEADER -->
+        <header
+          class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-5 lg:px-8"
+        >
+          <div class="flex items-center gap-4">
+            <button id="menuBtn" class="lg:hidden text-slate-600">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+
+            <div>
+              <h2 class="text-lg font-bold text-slate-800">Dashboard</h2>
+              <p class="text-xs text-slate-500 hidden sm:block">
+                Welcome to your HR management workspace
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT HEADER -->
+          <div class="flex items-center gap-4">
+            <!-- Notification -->
+            <button
+              class="relative p-2.5 rounded-full hover:bg-slate-100 text-slate-600"
+            >
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              <span
+                class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"
+              ></span>
+            </button>
+
+            <div class="h-8 border-l border-slate-200"></div>
+
+            <!-- User Profile -->
+            <button class="flex items-center gap-3 text-left">
+              <div class="hidden sm:block">
+                <p class="text-sm font-semibold text-slate-800">
+                  Shane Da Silva
+                </p>
+                <p class="text-xs text-slate-500">HR Manager</p>
+              </div>
+
+              <div
+                class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold"
+              >
+                SD
+              </div>
+
+              <i
+                data-lucide="chevron-down"
+                class="w-4 h-4 text-slate-500 hidden sm:block"
+              ></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="flex-1 p-5 lg:p-8">
+          <!-- Page Heading -->
+          <div
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-7 gap-3"
+          >
+            <div>
+              <h1 class="text-2xl font-bold text-slate-800">HR Overview</h1>
+              <p class="text-sm text-slate-500 mt-1">
+                Here's what's happening with your organization today.
+              </p>
+            </div>
+
+            <div class="text-sm text-slate-500 flex items-center gap-2">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span id="currentDate"></span>
+            </div>
+          </div>
+
+          <!-- STAT CARDS -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-7"
+          >
+            <div class="bg-white rounded-xl border border-slate-200 p-5">
+              <div class="flex justify-between items-center">
+                <div
+                  class="w-11 h-11 bg-blue-100 rounded-xl flex items-center justify-center"
+                >
+                  <i data-lucide="users" class="text-blue-600"></i>
+                </div>
+                <span class="text-xs text-green-600 font-medium">+8.2%</span>
+              </div>
+              <p class="text-sm text-slate-500 mt-4">Total Employees</p>
+              <h3 class="text-2xl font-bold text-slate-800 mt-1">248</h3>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-5">
+              <div class="flex justify-between items-center">
+                <div
+                  class="w-11 h-11 bg-green-100 rounded-xl flex items-center justify-center"
+                >
+                  <i data-lucide="user-check" class="text-green-600"></i>
+                </div>
+                <span class="text-xs text-green-600 font-medium">Today</span>
+              </div>
+              <p class="text-sm text-slate-500 mt-4">Present Today</p>
+              <h3 class="text-2xl font-bold text-slate-800 mt-1">218</h3>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-5">
+              <div class="flex justify-between items-center">
+                <div
+                  class="w-11 h-11 bg-orange-100 rounded-xl flex items-center justify-center"
+                >
+                  <i data-lucide="calendar-clock" class="text-orange-600"></i>
+                </div>
+                <span class="text-xs text-orange-600 font-medium">Pending</span>
+              </div>
+              <p class="text-sm text-slate-500 mt-4">Leave Requests</p>
+              <h3 class="text-2xl font-bold text-slate-800 mt-1">12</h3>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-5">
+              <div class="flex justify-between items-center">
+                <div
+                  class="w-11 h-11 bg-purple-100 rounded-xl flex items-center justify-center"
+                >
+                  <i data-lucide="wallet" class="text-purple-600"></i>
+                </div>
+                <span class="text-xs text-slate-500 font-medium"
+                  >This Month</span
+                >
+              </div>
+              <p class="text-sm text-slate-500 mt-4">Total Payroll</p>
+              <h3 class="text-2xl font-bold text-slate-800 mt-1">$45,850</h3>
+            </div>
+          </div>
+
+          <!-- CONTENT GRID -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <!-- Attendance -->
+            <div
+              class="xl:col-span-2 bg-white rounded-xl border border-slate-200 p-6"
+            >
+              <div class="flex justify-between items-center mb-6">
+                <div>
+                  <h3 class="font-bold text-slate-800">Attendance Overview</h3>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Today's employee attendance
+                  </p>
+                </div>
+                <a
+                  href="/hrm/attendance"
+                  class="text-sm text-blue-600 font-medium hover:underline"
+                >
+                  View All
+                </a>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="bg-green-50 rounded-xl p-4">
+                  <p class="text-xs text-green-700">Present</p>
+                  <h3 class="text-2xl font-bold text-green-700 mt-2">218</h3>
+                </div>
+
+                <div class="bg-red-50 rounded-xl p-4">
+                  <p class="text-xs text-red-700">Absent</p>
+                  <h3 class="text-2xl font-bold text-red-700 mt-2">15</h3>
+                </div>
+
+                <div class="bg-orange-50 rounded-xl p-4">
+                  <p class="text-xs text-orange-700">Late</p>
+                  <h3 class="text-2xl font-bold text-orange-700 mt-2">10</h3>
+                </div>
+
+                <div class="bg-blue-50 rounded-xl p-4">
+                  <p class="text-xs text-blue-700">On Leave</p>
+                  <h3 class="text-2xl font-bold text-blue-700 mt-2">5</h3>
+                </div>
+              </div>
+
+              <div class="mt-7">
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="text-slate-600">Attendance Rate</span>
+                  <span class="font-semibold text-slate-800">87.9%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3">
+                  <div
+                    class="bg-blue-600 h-3 rounded-full"
+                    style="width: 87.9%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6">
+              <h3 class="font-bold text-slate-800 mb-5">Quick Actions</h3>
+
+              <div class="space-y-3">
+                <a
+                  href="/hrm/leave"
+                  class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-blue-50"
+                >
+                  <div
+                    class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"
+                  >
+                    <i
+                      data-lucide="calendar-plus"
+                      class="text-blue-600 w-5 h-5"
+                    ></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-700">
+                      Manage Leaves
+                    </p>
+                    <p class="text-xs text-slate-500">Review leave requests</p>
+                  </div>
+                </a>
+
+                <a
+                  href="/hrm/attendance"
+                  class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-blue-50"
+                >
+                  <div
+                    class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"
+                  >
+                    <i data-lucide="clock" class="text-green-600 w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-700">
+                      Attendance
+                    </p>
+                    <p class="text-xs text-slate-500">
+                      View attendance records
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href="/hrm/payroll"
+                  class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-blue-50"
+                >
+                  <div
+                    class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center"
+                  >
+                    <i data-lucide="wallet" class="text-purple-600 w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-700">
+                      Process Payroll
+                    </p>
+                    <p class="text-xs text-slate-500">
+                      Manage employee salaries
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href="/hrm/sales-target"
+                  class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-blue-50"
+                >
+                  <div
+                    class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center"
+                  >
+                    <i data-lucide="target" class="text-orange-600 w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-700">
+                      Sales Targets
+                    </p>
+                    <p class="text-xs text-slate-500">
+                      Manage employee targets
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- RECENT LEAVE REQUESTS -->
+          <div class="bg-white rounded-xl border border-slate-200 mt-6 p-6">
+            <div class="flex justify-between items-center mb-5">
+              <div>
+                <h3 class="font-bold text-slate-800">Recent Leave Requests</h3>
+                <p class="text-xs text-slate-500 mt-1">
+                  Latest employee leave applications
+                </p>
+              </div>
+              <a href="/hrm/leave" class="text-sm text-blue-600 font-medium">
+                View All
+              </a>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="text-xs uppercase bg-slate-50 text-slate-500">
+                  <tr>
+                    <th class="px-4 py-3">Employee</th>
+                    <th class="px-4 py-3">Leave Type</th>
+                    <th class="px-4 py-3">From</th>
+                    <th class="px-4 py-3">To</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="px-4 py-4 font-medium text-slate-800">
+                      John Smith
+                    </td>
+                    <td class="px-4 py-4 text-slate-600">Annual Leave</td>
+                    <td class="px-4 py-4 text-slate-600">Dec 10, 2026</td>
+                    <td class="px-4 py-4 text-slate-600">Dec 12, 2026</td>
+                    <td class="px-4 py-4">
+                      <span
+                        class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs"
+                        >Pending</span
+                      >
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="px-4 py-4 font-medium text-slate-800">
+                      Sarah Johnson
+                    </td>
+                    <td class="px-4 py-4 text-slate-600">Sick Leave</td>
+                    <td class="px-4 py-4 text-slate-600">Dec 08, 2026</td>
+                    <td class="px-4 py-4 text-slate-600">Dec 09, 2026</td>
+                    <td class="px-4 py-4">
+                      <span
+                        class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs"
+                        >Approved</span
+                      >
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="px-4 py-4 font-medium text-slate-800">
+                      Michael Brown
+                    </td>
+                    <td class="px-4 py-4 text-slate-600">Casual Leave</td>
+                    <td class="px-4 py-4 text-slate-600">Dec 15, 2026</td>
+                    <td class="px-4 py-4 text-slate-600">Dec 16, 2026</td>
+                    <td class="px-4 py-4">
+                      <span
+                        class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs"
+                        >Pending</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-white border-t border-slate-200 px-5 lg:px-8 py-5">
+          <div
+            class="flex flex-col sm:flex-row justify-between items-center gap-2"
+          >
+            <p class="text-xs text-slate-500">
+              &copy; <span id="year"></span> HR & Payroll Management. All rights
+              reserved.
+            </p>
+            <p class="text-xs text-slate-500">
+              Developed by
+              <span class="font-semibold text-blue-700">Sandakelum Silva</span>
+            </p>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      // Current year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Current date
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+      // Mobile sidebar
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      const menuBtn = document.getElementById("menuBtn");
+
+      function openSidebar() {
+        sidebar.classList.remove("-translate-x-full");
+        overlay.classList.remove("hidden");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.add("-translate-x-full");
+        overlay.classList.add("hidden");
+      }
+
+      menuBtn.addEventListener("click", openSidebar);
+      overlay.addEventListener("click", closeSidebar);
+
+      // Active sidebar link
+      document.querySelectorAll(".sidebar-link").forEach((link) => {
+        if (link.href === window.location.href) {
+          document.querySelectorAll(".sidebar-link").forEach((item) => {
+            item.classList.remove("active");
+          });
+          link.classList.add("active");
+        }
+      });
+    </script>
+  </body>
+</html>
